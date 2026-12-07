@@ -1,0 +1,9 @@
+{
+  "rules": {
+    "announcements": {
+      ".read": "auth != null",
+      ".write": false,
+      ".indexOn": ["timestamp"]
+    }
+  }
+}
