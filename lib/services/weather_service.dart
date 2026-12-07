@@ -6,8 +6,8 @@ import '../models/weather.dart';
 
 Future<Weather> fetchWeather() async {
   final uri = Uri.https('api.open-meteo.com', '/v1/forecast', {
-    'latitude': '30.0444',
-    'longitude': '31.2357',
+    'latitude': '31.2001',
+    'longitude': '29.9187',
     'current': 'temperature_2m,relative_humidity_2m,wind_speed_10m',
     'timezone': 'Africa/Cairo',
   });

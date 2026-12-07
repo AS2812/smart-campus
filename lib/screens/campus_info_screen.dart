@@ -26,7 +26,7 @@ class _CampusInfoScreenState extends State<CampusInfoScreen> {
           children: [
             Text('Current weather', style: textTheme.headlineSmall),
             const SizedBox(height: 4),
-            Text('Cairo, Egypt', style: textTheme.titleMedium),
+            Text('Alexandria, Egypt', style: textTheme.titleMedium),
             const SizedBox(height: 16),
             if (snapshot.connectionState == ConnectionState.waiting)
               const Center(child: CircularProgressIndicator())

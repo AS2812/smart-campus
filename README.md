@@ -1,55 +1,57 @@
-# Smart Campus — App Shell & Firestore Profile
+# Smart Campus
 
-**Ahmed’s contribution** to the Fall 2026 Mobile Computing project. Built with Flutter and Firebase.
+**Flutter + Firebase | Fall 2026 Mobile Computing Project**
 
-This contribution provides the app’s responsive shell and navigation, accessible page layout, and student profile experience backed by Cloud Firestore.
+Smart Campus brings the campus experience into one mobile app. This repository contains the completed contributions from **Ahmed Shaker** and **Ismail Hesham**, plus the shared Flutter platform scaffold.
 
-## What I built
+## Team status
 
-### App startup and responsive navigation
+| Contributor | Student ID | Status | Contribution |
+| --- | --- | --- | --- |
+| **Ahmed Shaker** | `23010069` | Complete | Accessible app shell, responsive navigation, and Firestore student profiles |
+| **Ismail Hesham** | `23011024` | Complete | Live campus announcements and Alexandria weather |
 
-- Added the app entry point and coordinated startup for Firebase, the local Hive schedule box, and saved preferences, with a fallback screen if initialization fails.
-- Connected the integrated app screens through a four-section navigation flow: Home, Schedule, Campus Info, and Profile.
-- Adapted navigation to screen width and text scaling, switching between a bottom navigation bar and a drawer on narrower layouts or with larger text.
-- Configured matching light and dark color schemes using the project’s blue seed color.
+**Still waiting on:** Forat Hatem and Ahmed Mohamed Ibrahim.
 
-### Accessible page layout
+Their pending project sections are not included in this snapshot. The integrated app needs those remaining modules before it can run as a complete project.
 
-- Created `PageList`, a reusable layout with a 580-pixel maximum width, safe-area spacing, and scrolling content.
-- Used the shared wrapper in the profile and startup flows to keep content usable on small screens and with larger text.
+## Completed work
 
-### Firestore student profiles
+### Ahmed Shaker — App shell and Firestore profile
 
-- Added helpers for a student’s `users/{uid}` Firestore document.
-- Created profiles with the required `name`, `email`, `photoUrl`, and server-generated `createdAt` fields.
-- Built a live profile view and edit form for the student name and an optional HTTP(S) photo URL.
-- Displayed remote photos without Firebase Storage and fell back to the student’s initials when the URL is empty or the image fails to load.
-- Added Firestore rules that restrict profile access to the signed-in owner and limit edits to the profile fields.
+- Coordinated app startup and added a clear fallback screen if startup initialization fails.
+- Connected Home, Schedule, Campus Info, and Profile through responsive navigation. The app uses a bottom navigation bar on wider layouts and a drawer when space or larger text calls for it.
+- Added `PageList`, a scrollable safe-area layout with a 580-pixel maximum width to keep screens readable on phones and with larger text.
+- Created per-student Firestore profiles at `users/{uid}` with `name`, `email`, `photoUrl`, and server-generated `createdAt` fields.
+- Built a live profile screen with name and photo URL editing. Remote photos use a circular image; empty or unavailable URLs fall back to the student's initials. Photos are not uploaded to Firebase Storage.
+- Added owner-scoped Firestore rules that validate profile data and limit profile edits to the name and photo URL.
 
-## Firestore profile shape
+### Ismail Hesham — Live announcements and weather
 
-```text
-users/{uid}
-├── name: string
-├── email: string
-├── photoUrl: string
-└── createdAt: timestamp
-```
+- Added a typed announcement model and a live Realtime Database stream ordered by timestamp.
+- Built the Home announcements list with loading, empty, and error states. Updates to the `announcements` data appear while the screen is open.
+- Added Realtime Database rules that allow signed-in users to read announcements and keep client writes disabled.
+- Added a typed weather model and Open-Meteo REST service for **Alexandria, Egypt** using coordinates `31.2001, 29.9187`.
+- Built the Campus Info weather view with loading feedback, temperature, humidity, wind speed, a clear offline error, and a retry button.
+- Ismail's contribution was submitted and merged through [pull request #2](https://github.com/AS2812/smart-campus/pull/2).
 
-Each profile is keyed by the Firebase Authentication UID. The rules allow a signed-in student to read their own profile, create a valid profile, and update only `name` and `photoUrl`.
+## Contribution files
 
-## Files in my contribution
-
-| File | Responsibility |
+| Contributor | Files |
 | --- | --- |
-| `lib/main.dart` | Startup, app theme, session-aware shell, and responsive navigation |
-| `lib/widgets/page_list.dart` | Scrollable, safe-area, width-constrained page layout |
-| `lib/services/profile_store.dart` | Per-user Firestore document and profile creation |
-| `lib/screens/profile_screen.dart` | Live profile, photo fallback, and profile editing |
-| `firestore.rules` | Owner-only profile access and field validation |
+| Ahmed Shaker | `lib/main.dart`, `lib/widgets/page_list.dart`, `lib/services/profile_store.dart`, `lib/screens/profile_screen.dart`, `firestore.rules` |
+| Ismail Hesham | `lib/models/announcement.dart`, `lib/models/weather.dart`, `lib/screens/home_screen.dart`, `lib/screens/campus_info_screen.dart`, `lib/services/weather_service.dart`, `database.rules.json` |
 
-The Android, iOS, web, and shared Flutter package files are the project scaffold and integration contract.
+## Data and access
 
-## Integration note
+**Firestore profile:** `users/{uid}` is keyed to the signed-in student's Firebase UID. Each profile stores a name, email, optional photo URL, and creation timestamp. Rules allow students to read their own profile and restrict edits to the name and photo URL.
 
-This repository snapshot contains Ahmed’s assigned contribution and the shared Flutter scaffold. The full app shell connects to teammate-owned authentication, schedule, announcements, and weather screens, which are not included here. Use the complete integrated project to run the whole Smart Campus app.
+**Realtime announcements:** Each `announcements/{id}` entry has a string `title`, string `body`, and numeric `timestamp` in Unix milliseconds. The app reads announcements for signed-in users; client-side writes are disabled by the database rules.
+
+**Weather:** The Campus Info screen requests current conditions for Alexandria from Open-Meteo and parses the response into the `Weather` model. The request has a timeout, and the screen offers a retry after network errors.
+
+## Integration status
+
+This is a contribution snapshot, not a standalone build. `main.dart` connects the completed Ahmed and Ismail screens with the remaining team modules. Authentication, schedule, and Firebase setup files are intentionally pending with the teammates listed above. Once those sections are integrated, the full Flutter app can be built and run.
+
+The repository includes the shared Flutter package configuration and Android, iOS, and web scaffolding needed by the integrated project.
