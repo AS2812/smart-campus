@@ -51,7 +51,7 @@ The pending schedule section is not included in this snapshot. The integrated ap
 | --- | --- |
 | Ahmed Shaker | `lib/main.dart`, `lib/widgets/page_list.dart`, `lib/services/profile_store.dart`, `lib/screens/profile_screen.dart`, `firestore.rules` |
 | Ismail Hesham | `lib/models/announcement.dart`, `lib/models/weather.dart`, `lib/screens/home_screen.dart`, `lib/screens/campus_info_screen.dart`, `lib/services/weather_service.dart`, `database.rules.json` |
-| Forat Hatem | `lib/services/firebase_setup.dart`, `lib/screens/auth_screen.dart`, `firebase.json`, `firebase.web.json` |
+| Forat Hatem | `lib/services/firebase_setup.dart`, `lib/screens/auth_screen.dart`, `firebase.json`, `.env.example` |
 
 ## Data and access
 
@@ -73,14 +73,15 @@ The repository includes the shared Flutter package configuration and Android, iO
 
 The app reads its Firebase project settings at build time.
 
-1. In the Firebase console, open **Project settings** and copy the web app's config values into `firebase.web.json`.
-2. Under **Authentication → Sign-in method**, enable **Email/Password**.
-3. Run the web app:
+1. Copy `.env.example` to `.env`. Git ignores `.env`, so your keys stay on your machine.
+2. In the Firebase console, open **Project settings → Your apps** and copy the web app's config values into `.env`.
+3. Under **Authentication → Sign-in method**, enable **Email/Password**.
+4. Run the web app:
 
    ```sh
-   flutter run -d chrome --dart-define-from-file=firebase.web.json
+   flutter run -d chrome --dart-define-from-file=.env
    ```
 
-Android and iOS use the same keys but need that platform's `FIREBASE_APP_ID` (and `FIREBASE_IOS_BUNDLE_ID` on iOS). Put them in `firebase.local.json`, which git ignores, and pass that file instead.
+Android and iOS use the same keys but need that platform's `FIREBASE_API_KEY` and `FIREBASE_APP_ID` (and `FIREBASE_IOS_BUNDLE_ID` on iOS). Put them in a second file such as `.env.android`, which git also ignores, and pass that file instead.
 
-To test without a real project, start the emulators with `firebase emulators:start --project demo-smart-campus` and add `--dart-define=USE_FIREBASE_EMULATORS=true` to the run command. The settings file still needs values, but with the emulators any non-placeholder values work, as long as `FIREBASE_PROJECT_ID` is `demo-smart-campus`.
+To test without a real project, start the emulators with `firebase emulators:start --project demo-smart-campus` and set `USE_FIREBASE_EMULATORS=true` in `.env`. The other values are still required, but with the emulators any non-placeholder values work, as long as `FIREBASE_PROJECT_ID` is `demo-smart-campus`.

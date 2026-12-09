@@ -4,8 +4,9 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/foundation.dart';
 
-// Firebase app settings are passed at build time, for example:
-//   flutter run -d chrome --dart-define-from-file=firebase.web.json
+// Firebase app settings come from the .env file at build time:
+//   flutter run --dart-define-from-file=.env
+// Copy .env.example to .env and fill in the values first.
 const _apiKey = String.fromEnvironment('FIREBASE_API_KEY');
 const _appId = String.fromEnvironment('FIREBASE_APP_ID');
 const _messagingSenderId = String.fromEnvironment(
@@ -17,7 +18,7 @@ const _databaseUrl = String.fromEnvironment('FIREBASE_DATABASE_URL');
 const _storageBucket = String.fromEnvironment('FIREBASE_STORAGE_BUCKET');
 const _iosBundleId = String.fromEnvironment('FIREBASE_IOS_BUNDLE_ID');
 
-// Set USE_FIREBASE_EMULATORS=true to use the local emulators in firebase.json.
+// Set USE_FIREBASE_EMULATORS=true in .env to use the emulators in firebase.json.
 const _useEmulators = bool.fromEnvironment('USE_FIREBASE_EMULATORS');
 const _emulatorHost = String.fromEnvironment(
   'FIREBASE_EMULATOR_HOST',
@@ -49,7 +50,8 @@ FirebaseOptions _options() {
   if (missing.isNotEmpty) {
     throw StateError(
       'Firebase is not configured. Missing: ${missing.join(', ')}. '
-      'Run with --dart-define-from-file=firebase.web.json after filling it in.',
+      'Copy .env.example to .env, fill it in, and run with '
+      '--dart-define-from-file=.env.',
     );
   }
 
