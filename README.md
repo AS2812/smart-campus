@@ -6,12 +6,12 @@ Smart Campus brings student profiles, an offline class schedule, campus announce
 
 ## Team progress
 
-| Contributor | Student ID | Contribution | Status |
-| --- | --- | --- | --- |
-| Ahmed Shaker | `23010069` | App shell, navigation, and Firestore student profiles | Complete |
-| Ismail Hesham | `23011024` | Live announcements and Alexandria weather | Complete |
-| Forat Hatem | `23010037` | Firebase setup and email/password authentication | Complete |
-| Ahmed Mohamed Ibrahim | `23010070` | Offline schedule | Complete |
+| Contributor | Student ID | Completed section | PR / contribution history | Status |
+| --- | --- | --- | --- | --- |
+| Ahmed Shaker | `23010069` | App shell, navigation, and Firestore student profiles | [Direct commits](https://github.com/AS2812/smart-campus/commits/main/?author=AS2812) | Complete |
+| Ismail Hesham | `23011024` | Live announcements and Alexandria weather | [PR #1](https://github.com/AS2812/smart-campus/pull/1), [PR #2](https://github.com/AS2812/smart-campus/pull/2) | Complete |
+| Forat Hatem | `23010037` | Firebase setup and email/password authentication | [PR #5](https://github.com/AS2812/smart-campus/pull/5) | Complete |
+| Ahmed Mohamed Ibrahim | `23010070` | Offline schedule | [PR #6](https://github.com/AS2812/smart-campus/pull/6) | Complete |
 
 ## Included features
 
@@ -29,8 +29,6 @@ Smart Campus brings student profiles, an offline class schedule, campus announce
 - Signed-in sessions persist across app restarts.
 - The form disables inputs while submitting, supports password-manager autofill, and announces errors to screen readers.
 - Common Firebase Auth errors are shown in clear language.
-
-Forat's authentication contribution was merged in [pull request #5](https://github.com/AS2812/smart-campus/pull/5).
 
 ### Announcements and weather
 
@@ -73,4 +71,4 @@ When no hosted settings are supplied, debug builds connect to the emulators on p
 | Forat Hatem | `lib/services/firebase_setup.dart`, `lib/screens/auth_screen.dart`, `firebase.json`, `firebase.web.json` |
 | Ahmed Mohamed Ibrahim | `lib/models/campus_class.dart`, `lib/screens/schedule_screen.dart` |
 
-Ahmed Mohamed Ibrahim's schedule contribution was merged in [pull request #6](https://github.com/AS2812/smart-campus/pull/6). All assigned project sections are now integrated.
+All assigned project sections are now integrated. Ahmed Shaker's contribution was committed directly to `main`; the other sections were merged through the linked pull requests.
