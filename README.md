@@ -2,7 +2,7 @@
 
 **Flutter mobile app · Fall 2026 Mobile Computing project**
 
-Smart Campus brings student profiles, campus announcements, and Alexandria weather into one app. This repository contains the integrated work completed so far; the offline schedule contribution is still pending its author's pull request.
+Smart Campus brings student profiles, an offline class schedule, campus announcements, and Alexandria weather into one app. The four assigned project sections are integrated in this repository.
 
 ## Team progress
 
@@ -11,7 +11,7 @@ Smart Campus brings student profiles, campus announcements, and Alexandria weath
 | Ahmed Shaker | `23010069` | App shell, navigation, and Firestore student profiles | Complete |
 | Ismail Hesham | `23011024` | Live announcements and Alexandria weather | Complete |
 | Forat Hatem | `23010037` | Firebase setup and email/password authentication | Complete |
-| Ahmed Mohamed Ibrahim | — | Offline schedule | Pending pull request |
+| Ahmed Mohamed Ibrahim | `23010070` | Offline schedule | Complete |
 
 ## Included features
 
@@ -36,6 +36,12 @@ Forat's authentication contribution was merged in [pull request #5](https://gith
 
 - Announcements stream from Firebase Realtime Database at `/announcements`. Signed-in users can read the feed; client writes are disabled by the database rules.
 - Campus Info displays current temperature, humidity, and wind speed for **Alexandria, Egypt** using Open-Meteo, with loading, offline, and retry states.
+
+### Offline schedule and theme
+
+- Class entries can be added, edited, and deleted while offline. Hive stores the schedule on the device.
+- Schedule entries are scoped to the signed-in student and displayed by day and time.
+- The light or dark theme choice is saved with SharedPreferences and restored on the next launch.
 
 ## Firebase setup
 
@@ -65,5 +71,6 @@ When no hosted settings are supplied, debug builds connect to the emulators on p
 | Ahmed Shaker | `lib/main.dart`, `lib/widgets/page_list.dart`, `lib/services/profile_store.dart`, `lib/screens/profile_screen.dart`, `firestore.rules` |
 | Ismail Hesham | `lib/models/announcement.dart`, `lib/models/weather.dart`, `lib/screens/home_screen.dart`, `lib/screens/campus_info_screen.dart`, `lib/services/weather_service.dart`, `database.rules.json` |
 | Forat Hatem | `lib/services/firebase_setup.dart`, `lib/screens/auth_screen.dart`, `firebase.json`, `firebase.web.json` |
+| Ahmed Mohamed Ibrahim | `lib/models/campus_class.dart`, `lib/screens/schedule_screen.dart` |
 
-The remaining offline schedule work will be integrated from Ahmed Mohamed Ibrahim's pull request. Until then, the full final-project app is not complete.
+Ahmed Mohamed Ibrahim's schedule contribution was merged in [pull request #6](https://github.com/AS2812/smart-campus/pull/6). All assigned project sections are now integrated.
