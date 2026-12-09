@@ -4,9 +4,8 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/foundation.dart';
 
-// Firebase app settings come from the .env file at build time:
-//   flutter run --dart-define-from-file=.env
-// Copy .env.example to .env and fill in the values first.
+// Hosted Firebase settings come from firebase.web.json at build time:
+//   flutter run --dart-define-from-file=firebase.web.json
 const _apiKey = String.fromEnvironment('FIREBASE_API_KEY');
 const _appId = String.fromEnvironment('FIREBASE_APP_ID');
 const _messagingSenderId = String.fromEnvironment(
@@ -18,11 +17,9 @@ const _databaseUrl = String.fromEnvironment('FIREBASE_DATABASE_URL');
 const _storageBucket = String.fromEnvironment('FIREBASE_STORAGE_BUCKET');
 const _iosBundleId = String.fromEnvironment('FIREBASE_IOS_BUNDLE_ID');
 
-// Set USE_FIREBASE_EMULATORS=true in .env to use the emulators in firebase.json.
-const _useEmulators = bool.fromEnvironment('USE_FIREBASE_EMULATORS');
 const _emulatorHost = String.fromEnvironment(
   'FIREBASE_EMULATOR_HOST',
-  defaultValue: 'localhost',
+  defaultValue: '10.0.2.2',
 );
 
 FirebaseOptions _options() {
@@ -31,6 +28,7 @@ FirebaseOptions _options() {
     'FIREBASE_APP_ID',
     'FIREBASE_MESSAGING_SENDER_ID',
     'FIREBASE_PROJECT_ID',
+    'FIREBASE_DATABASE_URL',
   };
   const values = {
     'FIREBASE_API_KEY': _apiKey,
@@ -50,8 +48,8 @@ FirebaseOptions _options() {
   if (missing.isNotEmpty) {
     throw StateError(
       'Firebase is not configured. Missing: ${missing.join(', ')}. '
-      'Copy .env.example to .env, fill it in, and run with '
-      '--dart-define-from-file=.env.',
+      'Check firebase.web.json and run with '
+      '--dart-define-from-file=firebase.web.json.',
     );
   }
 
@@ -75,14 +73,36 @@ FirebaseOptions _options() {
 /// platforms do this by default; on the web the session is stored in the
 /// browser so it survives page reloads and new tabs.
 Future<void> initializeFirebase() async {
-  await Firebase.initializeApp(options: _options());
-
-  if (_useEmulators) {
-    await FirebaseAuth.instance.useAuthEmulator(_emulatorHost, 9099);
-    FirebaseFirestore.instance.useFirestoreEmulator(_emulatorHost, 8080);
-    FirebaseDatabase.instance.useDatabaseEmulator(_emulatorHost, 9000);
+  if (_projectId.isNotEmpty) {
+    await Firebase.initializeApp(options: _options());
+    if (kIsWeb) {
+      await FirebaseAuth.instance.setPersistence(Persistence.LOCAL);
+    }
+    return;
   }
 
+  if (!kIsWeb && defaultTargetPlatform == TargetPlatform.iOS) {
+    await Firebase.initializeApp();
+    return;
+  }
+
+  if (!kDebugMode) {
+    throw StateError('Provide hosted Firebase settings for a release build.');
+  }
+
+  // Local debug fallback for the Firebase Emulator Suite.
+  await Firebase.initializeApp(
+    options: const FirebaseOptions(
+      projectId: 'demo-smart-campus',
+      apiKey: 'AIzaSySmartCampusLocalEmulatorOnly00000',
+      appId: '1:123456789012:android:0123456789abcdef',
+      messagingSenderId: '123456789012',
+      databaseURL: 'https://demo-smart-campus-default-rtdb.firebaseio.com',
+    ),
+  );
+  await FirebaseAuth.instance.useAuthEmulator(_emulatorHost, 9099);
+  FirebaseFirestore.instance.useFirestoreEmulator(_emulatorHost, 8080);
+  FirebaseDatabase.instance.useDatabaseEmulator(_emulatorHost, 9000);
   if (kIsWeb) {
     await FirebaseAuth.instance.setPersistence(Persistence.LOCAL);
   }
